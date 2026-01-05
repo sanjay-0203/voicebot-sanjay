@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Bot - Sanjay Halle</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🎙️ Voice Bot</h1>
+                <p class="subtitle">Ask me anything about my journey, skills, and aspirations</p>
+            </div>
+        </header>
+
+        <!-- API Key Section -->
+        <div class="api-section" id="apiSection">
+            <div class="api-card">
+                <h2>🔑 Setup Required</h2>
+                <p class="api-description">Enter your OpenAI API key to get started. Your key is stored locally and never sent anywhere except OpenAI.</p>
+                <div class="input-group">
+                    <input 
+                        type="password" 
+                        id="apiKeyInput" 
+                        placeholder="sk-..." 
+                        class="api-input"
+                    >
+                    <button id="saveApiKey" class="btn btn-primary">Save Key</button>
+                </div>
+                <div class="api-help">
+                    <p>Don't have an API key? <a href="https://platform.openai.com/api-keys" target="_blank">Get one here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Interface -->
+        <div class="chat-section" id="chatSection" style="display: none;">
+            <!-- Status Bar -->
+            <div class="status-bar" id="statusBar">
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Ready</span>
+                </div>
+                <button id="settingsBtn" class="btn-icon" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m-6-6h6m6 0h-6"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>👋 Welcome!</h3>
+                    <p>Click the microphone button below and ask me questions like:</p>
+                    <ul>
+                        <li>What should I know about your life story?</li>
+                        <li>What's your number one superpower?</li>
+                        <li>What are the top 3 areas you'd like to grow in?</li>
+                        <li>What misconception do your coworkers have about you?</li>
+                        <li>How do you push your boundaries and limits?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Voice Controls -->
+            <div class="voice-controls">
+                <button id="micButton" class="mic-button" title="Click to speak">
+                    <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    <span class="mic-text">Click to Speak</span>
+                </button>
+                <div class="listening-indicator" id="listeningIndicator" style="display: none;">
+                    <div class="pulse"></div>
+                    <span>Listening...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Error -->
+        <div class="error-overlay" id="errorOverlay" style="display: none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h2 id="errorTitle">Connection Error</h2>
+                <p id="errorMessage">Please check your internet connection and try again.</p>
+                <button id="retryBtn" class="btn btn-primary">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
